@@ -31,9 +31,32 @@ The workflow below is what currently seems to work.
 # Adding the minimum code
 * `def` file: 
 ```
-
+LIBRARY "<name of project, no capitalisation needed>"
+EXPORTS
+  <names of functions (no ornamentation, new line for each function)>
 ```
+* `cpp`file: 
+  * Add functions
+  * Put `__stdcall` before each function name
 
+# Compilation
+* Visual Studio: Build > Build solution (or F7)
+* Check output window for success (`========== Build: 1 succeeded...`)
+
+# VBA Import
+* Suited office application (e.g. Excel): 
+  * Create `xlsm` workbook (macro enabled)
+  * Developer > Visual Basic
+  * Insert > Module
+  * Insert the following line (example): 
+```VB
+Private Declare Function <function name> Lib "<full path to file>.dll" (ByVal i As Integer) As Integer
+```
+  * Note: 
+    * `dll`path can be copied from the Visual Studio output window
+    * ByVal for ordinary C++ parameters, ByRef for pointers
+    * Types must match
+    * Private/Public define scope
 
 
 
