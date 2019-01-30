@@ -52,11 +52,11 @@ EXPORTS
 ```VB
 Private Declare Function <function name> Lib "<full path to file>.dll" (ByVal i As Integer) As Integer
 ```
+  * Function should now be accessible in VBA
   * Note: 
     * `dll`path can be copied from the Visual Studio output window
     * ByVal for ordinary C++ parameters, ByRef for pointers
     * Types must match
+    * `void` function is a `Sub` in VBA
     * Private/Public define scope
-
-
-
+    * Use `Alias`if function names need to differ between C++ and VBA (alias is C++ name)
